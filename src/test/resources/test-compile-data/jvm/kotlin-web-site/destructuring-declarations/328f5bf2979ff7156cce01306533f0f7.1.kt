@@ -3,11 +3,12 @@ data class User(val username: String, val email: String)
 fun main() {
     val user = User("alice", "alice@example.com")
 
-    val (email, username) = user
+    // Uses name-based destructuring with the explicit form
+    (val mail = email, val name = username) = user
 
-    println(email)
+    println(name)
     // alice
 
-    println(username)
+    println(mail)
     // alice@example.com
 }
