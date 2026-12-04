@@ -225,7 +225,8 @@ class CompilerArgumentsUtil(
             "kotlin.experimental.ExperimentalTypeInference",
             "kotlin.uuid.ExperimentalUuidApi",
             "kotlin.io.encoding.ExperimentalEncodingApi",
-            "kotlin.concurrent.atomics.ExperimentalAtomicApi"
+            "kotlin.concurrent.atomics.ExperimentalAtomicApi",
+            "kotlin.text.unicode.ExperimentalUnicodeApi"
         ),
         "Xcontext-parameters" to true,
         "Xnested-type-aliases" to true,
