@@ -124,6 +124,20 @@ dependencies {
     kotlinComposeWasmDependency(libs.kotlinx.coroutines.core.compose.wasm)
 
     composeWasmCompilerPlugins(libs.kotlin.compose.compiler.plugin)
+
+    // It is workaround to avoid conflicts with stubs:
+    //
+    //org.jetbrains.compose.runtime:runtime:1.13.0
+    //\--- org.jetbrains.compose.runtime:runtime-wasm-js:1.13.0      (empty stub klib, ~7 KB)
+    //     \--- androidx.compose.runtime:runtime:1.13.0
+    //          \--- androidx.compose.runtime:runtime-wasm-js:1.13.0 (the real klib)
+    //
+    // both will produce runtime-wasm-js-1.13.0.klib, but only `androidx.compose.runtime:runtime-wasm-js` matters
+    modules {
+        listOf("runtime", "runtime-saveable").forEach {
+            module("org.jetbrains.compose.runtime:$it") { replacedBy("androidx.compose.runtime:$it") }
+        }
+    }
 }
 
 project.tasks.jar.configure {
