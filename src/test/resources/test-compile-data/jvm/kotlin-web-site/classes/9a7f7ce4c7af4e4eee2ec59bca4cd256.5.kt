@@ -1,13 +1,10 @@
-// Class with a primary constructor that initializes name and age
-class Person(val name: String, var age: Int) {
-    init {
-        // Initializer block runs when an instance is created
-        println("Person created: $name, age $age.")
-    }
-}
+// Class with a primary constructor 
+// including default values for name and age
+class Person(val name: String = "John", var age: Int = 30)
 
 fun main() {
-    // Creates an instance of the Person class
-    Person("John", 30)
-    // Person created: John, age 30.
+    // Creates an instance using default values
+    val person = Person()
+    println("Name: ${person.name}, Age: ${person.age}")
+    // Name: John, Age: 30
 }
