@@ -9,9 +9,10 @@ class DatetimeRunnerTest : BaseExecutorTest() {
         run(
             code = """
             import kotlinx.datetime.*
+            import kotlin.time.Clock
 
             fun main() {
-              val zone = TimeZone.of("Europe/Berlin")
+              val zone = TimeZoneContext.System.get("Europe/Berlin")
               val today = Clock.System.todayIn(zone)
               println(today.year in 2000..3000)
             }
