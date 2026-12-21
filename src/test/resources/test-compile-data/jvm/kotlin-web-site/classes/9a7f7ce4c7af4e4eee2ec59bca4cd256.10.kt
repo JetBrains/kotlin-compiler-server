@@ -1,39 +1,28 @@
-// Abstract class with a primary constructor that declares name and age
-abstract class Person(
+// Class header with a primary constructor that initializes name and age
+class Person(
     val name: String,
-    val age: Int
+    var age: Int
 ) {
-    // Abstract member 
-    // Doesn't provide implementation,
-    // and it must be implemented by subclasses
-    abstract fun introduce()
-
-    // Non-abstract member (has an implementation)
-    fun greet() {
-        println("Hello, my name is $name.")
+    // Secondary constructor with direct delegation 
+    // to the primary constructor
+    constructor(name: String) : this(name, 0) {
+        println("Person created with default age: $age and name: $name.")
     }
-}
 
-// Subclass that provides an implementation for the abstract member
-class Student(
-    name: String,
-    age: Int,
-    val school: String
-) : Person(name, age) {
-    override fun introduce() {
-        println("I am $name, $age years old, and I study at $school.")
+    // Secondary constructor with indirect delegation: 
+    // this("Bob") -> constructor(name: String) -> primary constructor
+    constructor() : this("Bob") {
+        println("New person created with default age: $age and name: $name.")
     }
 }
 
 fun main() {
-    // Creates an instance of the Student class
-    val student = Student("Alice", 20, "Engineering University")
-    
-    // Calls the non-abstract member
-    student.greet()
-    // Hello, my name is Alice.
-    
-    // Calls the overridden abstract member
-    student.introduce()
-    // I am Alice, 20 years old, and I study at Engineering University.
+    // Creates an instance based on the direct delegation
+    Person("Alice")
+    // Person created with default age: 0 and name: Alice.
+
+    // Creates an instance based on the indirect delegation
+    Person()
+    // Person created with default age: 0 and name: Bob.
+    // New person created with default age: 0 and name: Bob.
 }

@@ -1,20 +1,11 @@
-data class Person(val name: String) {
-    var age: Int = 0
+data class Point(val x: Int = 0, val y: Int = 0) {
+    // Creates a point from a pair of values
+    constructor(pair: Pair<Int, Int>) : this(pair.first, pair.second)
 }
-fun main() {
-//sampleStart
-    val person1 = Person("John")
-    val person2 = Person("John")
-    person1.age = 10
-    person2.age = 20
 
-    println("person1 == person2: ${person1 == person2}")
-    // person1 == person2: true
-  
-    println("person1 with age ${person1.age}: ${person1}")
-    // person1 with age 10: Person(name=John)
-  
-    println("person2 with age ${person2.age}: ${person2}")
-    // person2 with age 20: Person(name=John)
-//sampleEnd
+fun main() {
+    println(Point())
+    // Point(x=0, y=0)
+    println(Point(y = 5))
+    // Point(x=0, y=5)
 }
