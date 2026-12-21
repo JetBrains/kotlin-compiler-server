@@ -1,13 +1,14 @@
 [versions]
-kotlin = "2.5.0"
+kotlin = "2.5.20-Beta1"
 spring-boot = "3.5.7"
 spring-dependency-managment = "1.1.7"
 springdoc = "2.8.14"
-aws-sdk = "2.54.0"
+asm = "9.11.1"
+aws-sdk = "2.55.12"
 aws-serverless-java-container-springboot3 = "2.1.5"
-aws-lambda-java = "1.2.3"
+aws-lambda-java = "1.4.1"
 lettuce = "7.6.0.RELEASE"
-slf4j = "2.0.18"
+slf4j = "2.0.20"
 jakarta-validation = "3.1.1"
 junit = "4.13.2"
 logstash-logback-encoder = "9.0"
@@ -16,7 +17,7 @@ kotlinx-coroutines-compose-wasm = "1.11.0"
 kotlinx-coroutines-test = "1.12.0-rc01"
 kotlinx-datetime = "0.9.0-0.6.x-compat"
 kotlinx-io = "0.9.3"
-kotlinx-serialization = "1.12.0"
+kotlinx-serialization = "1.13.0"
 lsp4j = "1.0.0"
 reactor = "3.8.7"
 skiko = "0.9.22.2"
@@ -26,7 +27,7 @@ hamcrest = "3.0"
 compose = "1.9.3"
 compose-material3 = "1.9.0"
 gradle-develocity = "3.17.5"
-mockito = "6.3.0"
+mockito = "6.4.0"
 
 [libraries]
 kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", version.ref = "kotlin" }
@@ -38,7 +39,7 @@ kotlin-test-junit = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit"
 kotlin-mockito = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockito" }
 kotlin-build-tools-api = { group = "org.jetbrains.kotlin", name = "kotlin-build-tools-api", version.ref = "kotlin" }
 kotlin-build-tools-impl = { group = "org.jetbrains.kotlin", name = "kotlin-build-tools-impl", version.ref = "kotlin" }
-kotlin-compiler-embeddable = { group = "org.jetbrains.kotlin", name = "kotlin-compiler-embeddable", version.ref = "kotlin" }
+kotlin-util-klib = { group = "org.jetbrains.kotlin", name = "kotlin-util-klib", version.ref = "kotlin" }
 kotlin-tooling-core = { group = "org.jetbrains.kotlin", name = "kotlin-tooling-core", version.ref = "kotlin" }
 kotlin-compiler-arguments-description = { group = "org.jetbrains.kotlin", name = "kotlin-compiler-arguments-description", version.ref = "kotlin" }
 kotlin-script-runtime = { group = "org.jetbrains.kotlin", name = "kotlin-script-runtime", version.ref = "kotlin" }
@@ -56,6 +57,8 @@ kotlinx-io-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-io-core", v
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json-jvm = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json-jvm", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-core-jvm = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-core-jvm", version.ref = "kotlinx-serialization" }
+asm = { group = "org.ow2.asm", name = "asm", version.ref = "asm" }
+asm-util = { group = "org.ow2.asm", name = "asm-util", version.ref = "asm" }
 org-eclipse-lsp4j = { group = "org.eclipse.lsp4j", name = "org.eclipse.lsp4j", version.ref = "lsp4j" }
 rector-test = { group = "io.projectreactor", name = "reactor-test", version.ref = "reactor" }
 spring-boot-starter-webflux = { group = "org.springframework.boot", name = "spring-boot-starter-webflux" }
