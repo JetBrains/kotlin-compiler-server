@@ -16,6 +16,7 @@ import com.compiler.server.model.TranslationResultWithJsCode
 import com.compiler.server.service.CompilerArgumentsService
 import com.compiler.server.service.KotlinProjectExecutor
 import com.compiler.server.validation.CompilerArgumentsValidator
+import com.compiler.server.validation.ensureValidProjectFileNames
 import jakarta.validation.Valid
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
@@ -37,6 +38,7 @@ class CompilerRestController(
         @RequestBody @Valid request: RunRequest,
         @RequestParam(defaultValue = "false") addByteCode: Boolean,
     ): ExecutionResult {
+        ensureValidProjectFileNames(request.files.map { it.name })
         return kotlinProjectExecutor.run(
             Project(
                 args = request.args,
@@ -51,6 +53,7 @@ class CompilerRestController(
         @RequestBody @Valid request: TestRequest,
         @RequestParam(defaultValue = "false") addByteCode: Boolean,
     ): ExecutionResult {
+        ensureValidProjectFileNames(request.files.map { it.name })
         return kotlinProjectExecutor.test(
             Project(
                 args = request.args,
@@ -62,6 +65,7 @@ class CompilerRestController(
 
     @PostMapping("/translate/js")
     fun translateJs(@RequestBody @Valid request: TranslateJsRequest): TranslationResultWithJsCode {
+        ensureValidProjectFileNames(request.files.map { it.name })
         return kotlinProjectExecutor.convertToJsIr(
             Project(
                 args = request.args,
@@ -75,6 +79,7 @@ class CompilerRestController(
     fun translateWasm(
         @RequestBody @Valid request: TranslateWasmRequest,
     ): TranslationResultWithJsCode {
+        ensureValidProjectFileNames(request.files.map { it.name })
         return kotlinProjectExecutor.convertToWasm(
             Project(
                 args = request.args,
@@ -89,6 +94,7 @@ class CompilerRestController(
     fun translateWasmCompose(
         @RequestBody request: TranslateComposeWasmRequest,
     ): TranslationResultWithJsCode {
+        ensureValidProjectFileNames(request.files.map { it.name })
         compilerArgumentsValidator.ensureValid(
             ProjectType.COMPOSE_WASM,
             request.firstPhaseCompilerArguments,
@@ -106,7 +112,7 @@ class CompilerRestController(
 
     @PostMapping("/highlight")
     fun highlightEndpoint(@RequestBody project: Project): CompilerDiagnostics {
-        ensureValidCompilerArguments(project, project.confType)
+        ensureValidProject(project, project.confType)
         return kotlinProjectExecutor.highlight(project)
     }
 
@@ -138,7 +144,7 @@ class CompilerRestController(
         @RequestParam(defaultValue = "false") debugInfo: Boolean
     ): TranslationResultWithJsCode {
         val translatableCompiler = KotlinTranslatableCompiler.valueOf(compiler.uppercase().replace("-", "_"))
-        ensureValidCompilerArguments(
+        ensureValidProject(
             project,
             when (translatableCompiler) {
                 KotlinTranslatableCompiler.JS -> ProjectType.JS
@@ -165,9 +171,10 @@ class CompilerRestController(
 
     /**
      * Endpoints that accept a raw [Project] have no bean-validation constraints,
-     * so compiler arguments are checked here.
+     * so file names and compiler arguments are checked here.
      */
-    private fun ensureValidCompilerArguments(project: Project, projectType: ProjectType) {
+    private fun ensureValidProject(project: Project, projectType: ProjectType) {
+        ensureValidProjectFileNames(project.files.map { it.name })
         compilerArgumentsValidator.ensureValid(projectType, *project.compilerArguments.toTypedArray())
     }
 }

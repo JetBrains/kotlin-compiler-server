@@ -1,11 +1,11 @@
 package com.compiler.server.compiler.components
 
 import com.compiler.server.model.*
+import com.compiler.server.validation.resolveProjectFile
 import org.jetbrains.kotlin.buildtools.api.BuildOperation
 import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
 import org.jetbrains.kotlin.buildtools.api.KotlinToolchains
 import java.nio.file.Path
-import kotlin.io.path.div
 import kotlin.io.path.name
 import kotlin.io.path.writeText
 import org.jetbrains.kotlin.buildtools.api.CompilationResult as BTACompilationResult
@@ -24,7 +24,7 @@ data class Compiled<T>(override val compilerDiagnostics: CompilerDiagnostics, va
 data class NotCompiled(override val compilerDiagnostics: CompilerDiagnostics) : CompilationResult<Nothing>()
 
 fun List<ProjectFile>.writeToIoFiles(inputDir: Path): List<Path> {
-    val ioFiles = map { inputDir / it.name }
+    val ioFiles = map { inputDir.resolveProjectFile(it.name) }
     for ((ioFile, projectFile) in ioFiles zip this) {
         ioFile.writeText(projectFile.text)
     }
