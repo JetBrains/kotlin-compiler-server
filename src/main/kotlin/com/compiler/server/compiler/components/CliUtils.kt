@@ -1,6 +1,7 @@
 package com.compiler.server.compiler.components
 
 import com.compiler.server.model.*
+import com.compiler.server.validation.resolveProjectFile
 import org.jetbrains.kotlin.cli.common.CLICompiler
 import org.jetbrains.kotlin.cli.common.CLICompiler.Companion.doMainNoExit
 import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSeverity
@@ -11,7 +12,6 @@ import java.io.File
 import org.jetbrains.kotlin.psi.KtFile
 import java.nio.file.Path
 import kotlin.io.path.Path
-import kotlin.io.path.div
 import kotlin.io.path.pathString
 import kotlin.io.path.writeText
 
@@ -112,7 +112,7 @@ fun <T> CLICompiler<*>.tryCompilation(inputDirectory: Path, inputFiles: List<Pat
 }
 
 fun List<ProjectFile>.writeToIoFiles(inputDir: Path): List<Path> {
-  val ioFiles = map { inputDir / it.name }
+  val ioFiles = map { inputDir.resolveProjectFile(it.name) }
   for ((ioFile, projectFile) in ioFiles zip this) {
     ioFile.writeText(projectFile.text)
   }
