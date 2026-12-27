@@ -4,5 +4,5 @@ pluginManagement {
 
 plugins {
     id("kotlin-compiler-server-version-catalog")
-    id("dev.panuszewski.typesafe-conventions") version "0.11.1"
+    id("dev.panuszewski.typesafe-conventions") version "0.12.2"
 }
