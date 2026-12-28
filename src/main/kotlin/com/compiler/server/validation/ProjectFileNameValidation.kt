@@ -9,6 +9,10 @@ import java.nio.file.Path
  * The check is lexical ([Path.normalize]); it relies on the directory being freshly
  * created for the request, so it contains no symlinks a request could follow.
  *
+ * The completions service has its own copy of this rule
+ * (`completions/src/main/kotlin/completions/lsp/components/LspProject.kt`, `resolveDocumentPath`).
+ * Keep both copies in sync.
+ *
  * @throws IllegalArgumentException if [name] is blank, absolute, or does not resolve
  * to a path strictly inside this directory.
  */
