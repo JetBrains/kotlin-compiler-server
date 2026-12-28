@@ -22,12 +22,33 @@ data class LspProject(val files: List<ProjectFile> = emptyList(), val ownerId: S
     private val documentsVersions = ConcurrentHashMap<String, AtomicInteger>()
 
     init {
+        // Resolve every name before writing anything, so an invalid name leaves no files behind.
+        val paths = files.map { resolveDocumentPath(it.name) }
         projectRoot.toFile().mkdirs()
-        files.associateTo(documentsToPaths) { file ->
-            file.name to projectRoot.resolve(file.name).also {
-                it.toFile().writeText(file.text)
-            }
+        (files zip paths).associateTo(documentsToPaths) { (file, path) ->
+            file.name to path.also { it.toFile().writeText(file.text) }
         }
+    }
+
+    /**
+     * Resolves [name] against [projectRoot] and ensures the result stays inside it,
+     * so a request cannot write or delete files outside it.
+     *
+     * Duplicates `Path.resolveProjectFile` from the compiler server
+     * (`src/main/kotlin/com/compiler/server/validation/ProjectFileNameValidation.kt`): this module
+     * does not depend on it or on `:common`. Keep both copies in sync.
+     */
+    private fun resolveDocumentPath(name: String): Path {
+        val root = projectRoot.toAbsolutePath().normalize()
+        val relativePath = Path.of(name)
+        val resolved = root.resolve(relativePath).normalize()
+        require(
+            name.isNotBlank() &&
+                    relativePath.root == null &&
+                    resolved != root &&
+                    resolved.startsWith(root)
+        ) { "Invalid project file name: '$name'" }
+        return resolved
     }
 
     @Synchronized
