@@ -295,8 +295,8 @@ object StatefulKotlinLspProxy {
         clientId: String
     ): LspProject {
         if (project.containsFile(projectFile)) return project
-        lspProjects.remove(project)
         val newLspProject = project.copy(files = project.files + projectFile).also {
+                lspProjects.remove(project)
                 lspProjects.add(it)
                 clientsProjects[clientId] = it
             }
