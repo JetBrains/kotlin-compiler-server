@@ -1,5 +1,6 @@
 package com.compiler.server.compiler.components
 
+import com.compiler.server.validation.resolveProjectFile
 import com.compiler.server.compiler.components.IndexationProvider.Companion.UNRESOLVED_REFERENCE_PREFIX
 import com.compiler.server.model.CompilerDiagnostics
 import com.compiler.server.model.ErrorDescriptor
@@ -122,7 +123,7 @@ private fun getTempDirectory(): Path {
 }
 
 fun List<KtFile>.writeToIoFiles(inputDir: Path): List<Path> {
-  val ioFiles = map { inputDir / it.name }
+  val ioFiles = map { inputDir.resolveProjectFile(it.name) }
   for ((ioFile, ktFile) in ioFiles zip this) {
     ioFile.writeText(ktFile.text)
   }
