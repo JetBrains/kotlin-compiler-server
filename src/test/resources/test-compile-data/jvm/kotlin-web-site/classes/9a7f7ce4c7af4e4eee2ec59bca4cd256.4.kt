@@ -1,18 +1,23 @@
-// Class with a primary constructor 
-// including default values for name and age
-class Person(
-    val name: String = "John",
-    var age: Int = 30
-) {
-    // Initializes the description property 
-    // from the primary constructor parameters
-    val description: String = "Name: $name, Age: $age"
+// Class with a primary constructor declaring properties
+class Person(val name: String, var age: Int) {
+    // Member function accessing class properties
+    fun introduce(): String {
+        return "Hi, I'm $name and I'm $age years old."
+    }
+
+    // Member function updating a class property
+    fun celebrateBirthday() {
+        age++
+    }
 }
 
 fun main() {
-    // Creates an instance of the Person class
-    val person = Person()
-    // Accesses the description property
-    println(person.description)
-    // Name: John, Age: 30
+    val person = Person("Alice", 29)
+    println(person.introduce())
+    // Hi, I'm Alice and I'm 29 years old.
+
+    // Updates the age property of the instance
+    person.celebrateBirthday()
+    println(person.introduce())
+    // Hi, I'm Alice and I'm 30 years old.
 }

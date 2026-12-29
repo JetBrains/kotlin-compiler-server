@@ -1,13 +1,17 @@
-data class Employee(val name: String, val roles: MutableList<String>)
+data class User(val name: String, val age: Int)
 
 fun main() {
-    val original = Employee("Jamie", mutableListOf("developer"))
-    val duplicate = original.copy()
+    val u1 = User("John", 42)
+    val u2 = u1.copy(age = 43)
 
-    duplicate.roles.add("team lead")
+    // Prints the instance with the toString() function
+    println(u1)
+    // User(name=John, age=42)
 
-    println(original) 
-    // Employee(name=Jamie, roles=[developer, team lead])
-    println(duplicate) 
-    // Employee(name=Jamie, roles=[developer, team lead])
+    // Compares instances using equals() and destructures the copy with componentN() functions
+    println(u1 == User("John", 42))
+    // true
+    [val name, val age] = u2
+    println("$name is $age")
+    // John is 43
 }

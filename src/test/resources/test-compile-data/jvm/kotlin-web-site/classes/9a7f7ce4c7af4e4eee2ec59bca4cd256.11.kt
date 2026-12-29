@@ -1,16 +1,21 @@
-// Class with a primary constructor that declares the name property
-class Person(
-    val name: String
-) {
-    // Class body with a companion object
-    companion object {
-        fun createAnonymous() = Person("Anonymous")
+// Class header with no primary constructor
+class Person {
+    // Initializer block runs when an instance is created
+    init {
+        // Runs before the secondary constructor
+        println("1. First initializer block runs")
+    }
+
+    // Secondary constructor that takes an integer parameter
+    constructor(i: Int) {
+        // Runs after the initializer block
+        println("2. Person $i is created")
     }
 }
 
 fun main() {
-    // Calls the function without creating an instance of the class
-    val anonymous = Person.createAnonymous()
-    println(anonymous.name)
-    // Anonymous
+    // Creates an instance of the Person class
+    Person(1)
+    // 1. First initializer block runs
+    // 2. Person 1 is created
 }

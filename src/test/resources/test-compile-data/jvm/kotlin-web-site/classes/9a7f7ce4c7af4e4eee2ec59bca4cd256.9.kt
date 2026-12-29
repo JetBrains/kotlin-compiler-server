@@ -1,21 +1,15 @@
-// Class header with no primary constructor
-class Person {
-    // Initializer block runs when an instance is created
-    init {
-        // Runs before the secondary constructor
-        println("1. First initializer block runs")
-    }
+// Class header with a primary constructor that initializes name and age
+class Person(val name: String, var age: Int) {
 
-    // Secondary constructor that takes an integer parameter
-    constructor(i: Int) {
-        // Runs after the initializer block
-        println("2. Person $i is created")
+    // Secondary constructor that takes age as a
+    // String and converts it to an Int
+    constructor(name: String, age: String) : this(name, age.toIntOrNull() ?: 0) {
+        println("$name created with converted age: ${this.age}")
     }
 }
 
 fun main() {
-    // Creates an instance of the Person class
-    Person(1)
-    // 1. First initializer block runs
-    // 2. Person 1 created
+    // Uses the secondary constructor with age as a String
+    Person("Bob", "8")
+    // Bob created with converted age: 8
 }
