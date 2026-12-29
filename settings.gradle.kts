@@ -4,7 +4,7 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
-        maven("https://maven.pkg.jetbrains.space/kotlin/p/kotlin/bootstrap")
+        maven("https://packages.jetbrains.team/maven/p/kt/bootstrap")
     }
 }
 plugins {
