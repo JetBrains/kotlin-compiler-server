@@ -4,6 +4,7 @@ import com.compiler.server.common.components.KotlinEnvironment
 import com.compiler.server.common.components.PATH_SEPARATOR
 import com.compiler.server.model.*
 import com.compiler.server.model.bean.VersionInfo
+import com.compiler.server.validation.acceptsUserValue
 import org.jetbrains.kotlin.arguments.dsl.base.KotlinCompilerArgument
 import org.jetbrains.kotlin.arguments.dsl.base.KotlinCompilerArguments
 import org.jetbrains.kotlin.arguments.dsl.base.KotlinCompilerArgumentsLevel
@@ -310,7 +311,9 @@ class CompilerArgumentsUtil(
             .flatMap {
                 if (it.name in (predefinedArguments.keys + userArguments.keys))
                     if (!it.disabled && it.name in userArguments.keys) {
-                        convertToCompilerArgumentsStringList(it.name, userArguments[it.name]!!)
+                        val value = userArguments[it.name]
+                        require(it.acceptsUserValue(value)) { "Invalid compiler argument: ${it.name}" }
+                        convertToCompilerArgumentsStringList(it.name, value)
                     } else {
                         convertToCompilerArgumentsStringList(
                             it.name,
@@ -323,7 +326,7 @@ class CompilerArgumentsUtil(
 
     }
 
-    fun convertToCompilerArgumentsStringList(argumentName: String, argumentValue: Any?): List<String> {
+    private fun convertToCompilerArgumentsStringList(argumentName: String, argumentValue: Any?): List<String> {
         return when (argumentValue) {
             is Boolean -> if (argumentValue) listOf("-$argumentName") else emptyList()
 
