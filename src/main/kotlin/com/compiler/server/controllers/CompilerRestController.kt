@@ -105,8 +105,10 @@ class CompilerRestController(
     }
 
     @PostMapping("/highlight")
-    fun highlightEndpoint(@RequestBody project: Project): CompilerDiagnostics =
-        kotlinProjectExecutor.highlight(project)
+    fun highlightEndpoint(@RequestBody project: Project): CompilerDiagnostics {
+        ensureValidCompilerArguments(project, project.confType)
+        return kotlinProjectExecutor.highlight(project)
+    }
 
 
     @GetMapping("/compiler-arguments")
@@ -131,11 +133,20 @@ class CompilerRestController(
     @PostMapping("/translate")
     @Deprecated("Use /translate/wasm or /translate/js instead")
     fun translate(
-        @RequestBody @Valid project: Project,
+        @RequestBody project: Project,
         @RequestParam(defaultValue = "js") compiler: String,
         @RequestParam(defaultValue = "false") debugInfo: Boolean
     ): TranslationResultWithJsCode {
-        val code = when (KotlinTranslatableCompiler.valueOf(compiler.uppercase().replace("-", "_"))) {
+        val translatableCompiler = KotlinTranslatableCompiler.valueOf(compiler.uppercase().replace("-", "_"))
+        ensureValidCompilerArguments(
+            project,
+            when (translatableCompiler) {
+                KotlinTranslatableCompiler.JS -> ProjectType.JS
+                // Wasm translation selects its argument set by `project.confType`.
+                KotlinTranslatableCompiler.WASM, KotlinTranslatableCompiler.COMPOSE_WASM -> project.confType
+            }
+        )
+        val code = when (translatableCompiler) {
             KotlinTranslatableCompiler.JS -> kotlinProjectExecutor.convertToJsIr(project)
             KotlinTranslatableCompiler.WASM -> kotlinProjectExecutor.convertToWasm(
                 project,
@@ -150,5 +161,13 @@ class CompilerRestController(
             }
         }
         return code
+    }
+
+    /**
+     * Endpoints that accept a raw [Project] have no bean-validation constraints,
+     * so compiler arguments are checked here.
+     */
+    private fun ensureValidCompilerArguments(project: Project, projectType: ProjectType) {
+        compilerArgumentsValidator.ensureValid(projectType, *project.compilerArguments.toTypedArray())
     }
 }
