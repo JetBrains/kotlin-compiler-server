@@ -8,6 +8,8 @@ import org.jetbrains.kotlin.arguments.dsl.base.KotlinCompilerArgument
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 @SpringBootTest
@@ -17,6 +19,17 @@ class CompilerArgumentsUtilTest {
 
     @Autowired
     private lateinit var kotlinTargetCompilerArgumentsByName: Map<String, Set<KotlinCompilerArgument>>
+
+    @Test
+    fun conversionChecksDeclaredArgumentType() {
+        val arguments = compilerArgumentsUtil.collectJvmArguments(kotlinTargetCompilerArgumentsByName)
+        fun convert(value: Any) = compilerArgumentsUtil.convertCompilerArgumentsToCompilationString(
+            arguments, emptyMap(), mapOf("Werror" to value)
+        )
+        assertEquals(listOf("-Werror"), convert(true))
+        assertFailsWith<IllegalArgumentException> { convert("true") }
+        assertFailsWith<IllegalArgumentException> { convert(listOf("true")) }
+    }
 
     @Test
     fun checkJvmPredefinedCompilerArgumentsExist() {
