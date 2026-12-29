@@ -38,7 +38,7 @@ plugins {
 allprojects {
     repositories {
         mavenCentral()
-        maven("https://maven.pkg.jetbrains.space/kotlin/p/kotlin/kotlin-plugin")
+        maven("https://packages.jetbrains.team/maven/p/kt/kotlin-plugin")
     }
     afterEvaluate {
         dependencies {
